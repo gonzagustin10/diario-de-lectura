@@ -10,7 +10,8 @@ import { BOOK_STATUSES, STATUS_LABEL } from "@/features/books/types";
 import { entriesRepository } from "@/features/entries/repository";
 import { EntryForm } from "@/features/entries/entry-form";
 import { EntryItem } from "@/features/entries/entry-item";
-import { EmptyState, Slip, StatusChip, buttonClass } from "@/components/ui";
+import { EmptyState, Slip, StatusChip } from "@/components/ui";
+import { SubmitButton } from "@/components/submit-button";
 
 export async function generateMetadata({ params }: PageProps<"/libro/[id]">): Promise<Metadata> {
   const { id } = await params;
@@ -64,17 +65,17 @@ export default async function BookPage({ params }: PageProps<"/libro/[id]">) {
         </h2>
         <form action={changeBookStatus.bind(null, book.id)} className="flex flex-wrap gap-2">
           {BOOK_STATUSES.map((status) => (
-            <button
+            <SubmitButton
               key={status}
-              type="submit"
               name="status"
               value={status}
               aria-pressed={book.status === status}
               disabled={book.status === status}
-              className={buttonClass(book.status === status ? "primary" : "secondary", "disabled:opacity-100")}
+              variant={book.status === status ? "primary" : "secondary"}
+              className="disabled:opacity-100"
             >
               {STATUS_LABEL[status]}
-            </button>
+            </SubmitButton>
           ))}
         </form>
       </section>
@@ -118,9 +119,9 @@ export default async function BookPage({ params }: PageProps<"/libro/[id]">) {
             Si eliminás el libro también se borran todas sus entradas del diario. No se puede deshacer.
           </p>
           <form action={deleteBook.bind(null, book.id)}>
-            <button type="submit" className={buttonClass("danger")}>
+            <SubmitButton variant="danger" pendingLabel="Eliminando libro…">
               Eliminar libro y sus entradas
-            </button>
+            </SubmitButton>
           </form>
         </div>
       </details>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState, useState } from "react";
 import { Button, Field, Notice, TagChip, inputClass } from "@/components/ui";
+import { SubmitButton } from "@/components/submit-button";
 import { deleteEntry, updateEntry } from "./actions";
 import type { EntryFormState } from "./schema";
 import type { Entry } from "./types";
@@ -111,9 +112,9 @@ export function EntryItem({ entry, showBook = true }: { entry: Entry; showBook?:
         </Button>
         {confirming ? (
           <form action={deleteEntry.bind(null, entry.id)} className="flex items-center gap-1">
-            <Button type="submit" variant="danger" className="min-h-9 px-3 text-sm">
+            <SubmitButton variant="danger" pendingLabel="Eliminando…" className="min-h-9 px-3 text-sm">
               Sí, eliminar
-            </Button>
+            </SubmitButton>
             <Button type="button" variant="quiet" className="min-h-9 px-3 text-sm" onClick={() => setConfirming(false)}>
               No
             </Button>
