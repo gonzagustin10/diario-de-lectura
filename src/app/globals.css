@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+/*
+  Diario de lectura — papeleta de préstamo con sellos de fecha.
+  Cartulina fría de archivo, riel en violeta tinta, un único violeta vivo para lo que se toca,
+  sellos de goma en índigo y rojo de sello solo para hoy / vencido / borrar.
+*/
+@theme {
+  --color-ground: #e9ecf4;
+  --color-surface: #fbfcfe;
+  --color-sunk: #f1f3f9;
+  --color-rule: #d3d9e8;
+  --color-rule-strong: #aab3cc;
+  --color-ink: #1b1d2e;
+  --color-ink-soft: #484e6b;
+
+  --color-rail: #25185e;
+  --color-rail-soft: #bdb2ee;
+  --color-rail-line: #3b2c80;
+
+  --color-action: #5b3fd1;
+  --color-action-hover: #4a30b8;
+  --color-action-wash: #e6e0fb;
+
+  --color-stamp: #2a2f7f;
+  --color-stamp-red: #c42b22;
+  --color-stamp-red-wash: #fbe4e1;
+  --color-stamp-green: #1b7a57;
+  --color-stamp-green-wash: #d9f0e6;
+
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-stamp: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-slip: 6px;
+  --shadow-slip: 0 1px 0 rgb(27 29 46 / 0.04), 0 6px 18px -8px rgb(27 29 46 / 0.18);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--color-rule-strong) transparent;
+}
+
+body {
+  min-height: 100dvh;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+::selection {
+  background: var(--color-action);
+  color: white;
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--color-action);
+  accent-color: var(--color-action);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-action);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.on-rail :focus-visible {
+  outline-color: #fff;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Texto del usuario: respeta saltos de línea y no se desborda */
+.prose-entry {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 68ch;
+}
+
+/* Sello de goma de fecha: la pieza que firma cada día */
+.stamp {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1em;
+  color: var(--color-stamp);
+  font-family: var(--font-stamp);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+  border: 2px solid currentColor;
+  border-radius: 5px;
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+  padding: 0.28em 0.6em 0.2em;
+  transform: rotate(-2deg);
+  opacity: 0.94;
+  white-space: nowrap;
+}
+.stamp-day {
+  font-size: 2.4em;
+}
+.stamp-meta {
+  font-size: 0.78em;
+  letter-spacing: 0.12em;
+}
+.stamp-red {
+  color: var(--color-stamp-red);
+}
+.stamp-green {
+  color: var(--color-stamp-green);
+}
+
+@keyframes stamp-thump {
+  0% {
+    transform: rotate(-2deg) scale(1.7);
+    opacity: 0;
+  }
+  55% {
+    transform: rotate(-2deg) scale(0.93);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(-2deg) scale(1);
+    opacity: 0.94;
+  }
+}
+.stamp-thump {
+  animation: stamp-thump 340ms var(--ease-out-expo) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.rise {
+  animation: rise 260ms var(--ease-out-expo) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp-thump,
+  .rise {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
